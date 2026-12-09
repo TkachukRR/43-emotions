@@ -32,3 +32,7 @@ npx serve .      # or: python3 -m http.server
 ```
 
 Open the printed URL and allow camera and microphone access.
+
+## License
+
+[MIT](LICENSE)
