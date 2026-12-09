@@ -6,7 +6,7 @@ Front-end of a console for real-time emotion analysis during a conversation with
 
 I built this front-end. Later an acquaintance connected it to voice and video emotion-recognition models. This repository contains the UI only: the camera and microphone streams are live, while the emotion scores, profiles and chat transcript are static sample values in the HTML.
 
-**Live demo:** https://tkachukrr.github.io/43-emotions/ (the browser asks for camera and microphone access)
+**Live demo:** https://tkachukrr.github.io/emotion-analysis-console/ (the browser asks for camera and microphone access)
 
 ## Features
 
