@@ -1,0 +1,22 @@
+// pa11y-ci configuration: WCAG 2.2 AA with axe-core and HTML_CodeSniffer,
+// against the page served locally. CHROME_PATH lets CI reuse the
+// browser preinstalled on the runner.
+const base = process.env.PA11Y_BASE_URL ?? 'http://localhost:8080';
+
+module.exports = {
+  defaults: {
+    standard: 'WCAG2AA',
+    runners: ['axe', 'htmlcs'],
+    timeout: 30000,
+    // axe "incomplete" results (it could not compute the colors, e.g. text
+    // over photos) are reported as warnings; confirmed violations stay errors.
+    levelCapWhenNeedsReview: 'warning',
+    chromeLaunchConfig: {
+      ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
+      args: ['--no-sandbox'],
+    },
+  },
+  // Headless Chrome has no camera or microphone, so the page shows its
+  // "unavailable" messages; they are part of the audit.
+  urls: [`${base}/`],
+};

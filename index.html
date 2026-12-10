@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Real Time Emotions Analysis Console</title>
+    <meta name="description" content="Front-end of a real-time emotion analysis console: live camera and microphone with facial, voice and text emotion panels.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007405'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
@@ -22,28 +24,25 @@
               <div class="flex-col">
                 <div class="flex-row">
                   <section class="section video">
-                    <h2 class="title">
-                      Facial Expressions
+                    <h2 class="title">Facial Expressions</h2>
                       <div class="stream">
-                        <video id="videoElement" autoplay playsinline></video>
+                        <video id="videoElement" autoplay playsinline aria-label="Live camera preview"></video>
+                        <p class="media-status" id="videoStatus" role="status"></p>
                       </div>
-                    </h2>
                   </section>
   
                   <div class="flex-col">
                     <section class="section audio">
-                      <h2 class="title">
-                        Voice Expressions
+                      <h2 class="title">Voice Expressions</h2>
                         <div class="stream">
-                          <canvas id="visualizer" width="323" height="235"></canvas>
+                          <canvas id="visualizer" width="323" height="235" role="img" aria-label="Live microphone waveform"></canvas>
+                          <p class="media-status" id="audioStatus" role="status"></p>
                         </div>
-                      </h2>
                     </section>
       
                     <section class="section text">
-                      <h2 class="title">
-                        Text Expressions
-                        <ul class="chat">
+                      <h2 class="title">Text Expressions</h2>
+                        <ul class="chat" tabindex="0" aria-label="Conversation transcript">
                           <li class="phrase">
                             <strong class="speaker">Malcolm:</strong>
                             Hi, Helen. I’ve been feeling a bit overwhelmed, to be honest. Work has been really stressful, and I feel like I can’t keep up with everything.
@@ -61,16 +60,13 @@
                             That sounds incredibly stressful. When you feel
                           </li>
                         </ul>
-                      </h2>
                     </section>
                   </div>
                 </div>
 
                 <div class="flex-row">
                   <section class="section indicators facial">
-                    <h2 class="title">
-                      Facial State Emotions (FSE)
-                    </h2>
+                    <h2 class="title">Facial State Emotions (FSE)</h2>
                     <ul class="result-list">
                       <li class="result">
                           <h3 class="name">Happy</h3>
@@ -108,9 +104,7 @@
                   </section>
     
                   <section class="section indicators voice">
-                    <h2 class="title">
-                      Voice State Emotions (VSE)
-                    </h2>
+                    <h2 class="title">Voice State Emotions (VSE)</h2>
                     <ul class="result-list">
                       <li class="result">
                           <h3 class="name">Happy</h3>
@@ -148,9 +142,7 @@
                   </section>
     
                   <section class="section indicators text">
-                    <h2 class="title">
-                      Text State Emotions (TSE)
-                    </h2>
+                    <h2 class="title">Text State Emotions (TSE)</h2>
                     <ul class="result-list">
                       <li class="result">
                           <h3 class="name">Happy</h3>
@@ -193,9 +185,7 @@
             <div class="flex-row">
               <div class="flex-col">
                 <section class="section indicators state">
-                  <h2 class="title">
-                    State Emotions (SE) (mediana)
-                  </h2>
+                  <h2 class="title">State Emotions (SE) (mediana)</h2>
                   <ul class="result-list">
                     <li class="result">
                         <h3 class="name">Happy</h3>
@@ -233,9 +223,7 @@
                 </section>
   
                 <section class="section indicators trait">
-                  <h2 class="title">
-                    Trait Emotions (TE)
-                  </h2>
+                  <h2 class="title">Trait Emotions (TE)</h2>
                   <ul class="result-list">
                     <li class="result">
                         <h3 class="name">Neuroticism</h3>
@@ -269,9 +257,7 @@
                 </section>
   
                 <section class="section indicators trait">
-                  <h2 class="title">
-                    Personality Profile (PP)
-                  </h2>
+                  <h2 class="title">Personality Profile (PP)</h2>
                   <h3 class="sub">Protagonist <strong>ENFJ-A</strong></h3>
                   <ul class="result-list">
                     <li class="result">
@@ -298,9 +284,7 @@
                 </section>
   
                 <section class="section indicators character">
-                  <h2 class="title">
-                    Character (CH)
-                  </h2>
+                  <h2 class="title">Character (CH)</h2>
                   <h3 class="sub">Melancholic</h3>
                   <ul class="result-list">
                     <li class="result">
@@ -340,7 +324,7 @@
                         </div>
                       </div>
                       <div class="wrapper">
-                        <canvas id="canvasQuadrilateral" width="122" height="122"></canvas>
+                        <canvas id="canvasQuadrilateral" width="122" height="122" role="img" aria-label="Correlation of state emotions, personality profile, character and trait emotions"></canvas>
                       </div>
                       <div class="right">
                         <div class="corner">
@@ -411,7 +395,10 @@
           const videoElement = document.getElementById('videoElement');
           videoElement.srcObject = stream;
         } catch (err) {
-          console.error('Error accessing camera: ', err);
+          // No camera or access denied: say so on the page instead of leaving an empty box.
+          console.warn('Camera unavailable:', err);
+          document.getElementById('videoStatus').textContent =
+            'Camera unavailable. Allow camera access or connect a camera, then reload.';
         }
       }
   
@@ -470,7 +457,9 @@
   
           draw();
         } catch (err) {
-          console.error('Error accessing microphone: ', err);
+          console.warn('Microphone unavailable:', err);
+          document.getElementById('audioStatus').textContent =
+            'Microphone unavailable. Allow microphone access or connect a microphone, then reload.';
         }
       }
   
